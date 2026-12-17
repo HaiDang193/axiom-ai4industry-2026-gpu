@@ -1,0 +1,6 @@
+Câu hỏi: Thứ tự các bước trong một chu kỳ quét (scan cycle) điển hình của PLC là gì?
+Đáp án:
+A. Cập nhật output → đọc input → thực thi chương trình
+B. Thực thi chương trình → đọc input → cập nhật output
+C. Đọc input → cập nhật output → thực thi chương trình
+D. Đọc input → thực thi chương trình → cập nhật output

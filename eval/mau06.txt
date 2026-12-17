@@ -1,0 +1,6 @@
+Câu hỏi (có nhiều đáp án đúng): Trong kiến trúc TCP/IP, những giao thức nào sau đây thuộc về Lớp ứng dụng?
+Đáp án:
+A. FTP (File Transfer Protocol) và TELNET
+B. SMTP (Simple Mail Transfer Protocol)
+C. SNMP (Simple Network Management Protocol) và DNS (Domain Name Service)
+D. ARP, RARP và ICMP

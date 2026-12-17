@@ -1,0 +1,6 @@
+Câu hỏi: Trên switch Cisco IOS, lệnh nào giúp xem bộ đếm lỗi (CRC, input errors, collisions) của cổng GigabitEthernet0/1?
+Đáp án:
+A. show running-config
+B. show ip route
+C. show vlan brief
+D. show interfaces GigabitEthernet0/1

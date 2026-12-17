@@ -1,0 +1,6 @@
+Câu hỏi: Một tuyến cáp truyền thông công nghiệp dùng cáp cách điện Polyethylen (ε = 2,3) có chiều dài l = 600 m, tốc độ truyền bit v = 500 kbit/s (mỗi nhịp truyền 1 bit). Tỷ số giữa thời gian lan truyền tín hiệu trên toàn tuyến (TS) và chu kỳ của một bit (TB) bằng bao nhiêu?
+Đáp án:
+A. 1,5 (nghĩa là TS = 3 μs và TB = 2 μs)
+B. 0,5 (nghĩa là TS = 1 μs và TB = 2 μs)
+C. 3,0 (nghĩa là TS = 6 μs và TB = 2 μs)
+D. 0,15 (nghĩa là TS = 0,3 μs và TB = 2 μs)

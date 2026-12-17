@@ -1,0 +1,11 @@
+﻿question,expected,answer,status,error,correct,sources,server_s,total_s
+mau01.txt,A,A,OK,,True,7,0.4,0.45
+mau02.txt,"A, B, C","A, B, C",OK,,True,7,0.7,0.72
+mau03.txt,A,A,OK,,True,7,0.78,0.8
+mau04.txt,A,B,OK,,False,7,0.82,0.83
+mau05.txt,A,A,OK,,True,7,0.67,0.69
+mau06.txt,"A, B, C","A, C, D",OK,,False,7,0.72,0.75
+mau07.txt,A,A,OK,,True,7,0.78,0.78
+mau08.txt,A,A,OK,,True,7,0.75,0.77
+mau09.txt,Đúng,Đúng,OK,,True,7,0.76,0.78
+mau10.txt,Sai,Sai,OK,,True,7,0.73,0.76

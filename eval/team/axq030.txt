@@ -1,0 +1,6 @@
+Câu hỏi: Một PC cấu hình IP tĩnh 192.168.1.50/24 với default gateway 192.168.2.1. Đèn link sáng, PC ping được các máy cùng dải 192.168.1.x nhưng không ra được mạng ngoài. Nguyên nhân là gì?
+Đáp án:
+A. Card mạng bị hỏng
+B. Subnet mask phải là /16 cho mọi mạng LAN
+C. Default gateway không nằm cùng mạng con với địa chỉ IP của PC
+D. Máy chưa cài trình duyệt

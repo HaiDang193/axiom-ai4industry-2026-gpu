@@ -1,0 +1,6 @@
+Câu hỏi: Phần mềm theo dõi SMART báo thông số Reallocated Sector Count của ổ cứng máy chủ lịch sử dữ liệu tăng nhanh trong vài ngày. Hành động phù hợp nhất là gì?
+Đáp án:
+A. Chạy chống phân mảnh ổ đĩa để sửa sector lỗi
+B. Bỏ qua vì ổ cứng tự xử lý sector lỗi
+C. Sao lưu dữ liệu ngay và lên kế hoạch thay ổ cứng
+D. Định dạng lại ổ cứng rồi dùng tiếp

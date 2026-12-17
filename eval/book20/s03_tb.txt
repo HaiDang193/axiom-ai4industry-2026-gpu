@@ -1,0 +1,6 @@
+Câu hỏi: Trong mạng CAN dùng quy ước bit 0 là mức trội, hai trạm cùng bắt đầu phát hai thông báo có mã căn cước 0x120 và 0x0F5. Kết quả phân xử bus là gì?
+Đáp án:
+A. Thông báo 0x120 được tiếp tục phát vì mã căn cước lớn hơn
+B. Thông báo 0x0F5 được tiếp tục phát vì mã căn cước nhỏ hơn
+C. Cả hai trạm hủy bức điện và chờ một thời gian ngẫu nhiên
+D. Trạm nào bắt đầu phát trước một chút thì được tiếp tục phát

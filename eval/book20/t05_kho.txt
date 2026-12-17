@@ -1,0 +1,1 @@
+Câu hỏi (đúng hay sai?): Vì CAN đạt 50 kbit/s ở khoảng cách 1000 m, nên với dây dẫn dài 500 m mạng CAN vẫn có thể chạy ở tốc độ tối đa 1 Mbit/s.

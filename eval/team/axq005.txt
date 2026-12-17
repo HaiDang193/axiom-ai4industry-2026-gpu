@@ -1,0 +1,6 @@
+Câu hỏi: Trên cùng một switch, PC1 ở VLAN 10 và PC2 ở VLAN 20, mỗi máy ping được các máy khác trong VLAN của mình nhưng không ping được nhau. Cần làm gì để hai máy liên lạc được?
+Đáp án:
+A. Thay cáp mạng của PC2
+B. Bổ sung định tuyến giữa các VLAN (router hoặc switch Layer 3)
+C. Tắt Spanning Tree trên switch
+D. Đổi sang dùng cáp chéo cho cả hai máy

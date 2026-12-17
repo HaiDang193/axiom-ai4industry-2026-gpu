@@ -1,0 +1,1 @@
+Câu hỏi (đúng hay sai?): Nhận định: Giao thức Modbus TCP sử dụng cổng mặc định TCP 502 và không cần trường kiểm tra lỗi CRC-16 ở cuối khung như Modbus RTU.

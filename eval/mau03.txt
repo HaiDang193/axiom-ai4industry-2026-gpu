@@ -1,0 +1,6 @@
+Câu hỏi: Thời gian bit (hay chu kỳ bit TB) được xác định như thế nào theo tốc độ bit v?
+Đáp án:
+A. TB = 1 / v
+B. TB = v²
+C. TB = 2 · v
+D. TB = √v

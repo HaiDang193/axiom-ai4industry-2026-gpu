@@ -1,0 +1,6 @@
+Câu hỏi: Một máy tính Windows trong xưởng không vào được mạng. Lệnh ipconfig cho thấy địa chỉ IPv4 là 169.254.23.17. Nguyên nhân khả dĩ nhất là gì?
+Đáp án:
+A. Máy chủ DNS cấu hình sai
+B. Máy không nhận được địa chỉ từ DHCP server
+C. Địa chỉ IP bị trùng với default gateway
+D. Trình duyệt web bị lỗi cấu hình proxy

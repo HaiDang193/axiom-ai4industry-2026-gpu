@@ -1,0 +1,6 @@
+Câu hỏi: Vì sao kẻ tấn công trong cùng mạng có thể dễ dàng gửi lệnh ghi giả mạo tới thiết bị dùng Modbus TCP nguyên bản?
+Đáp án:
+A. Vì Modbus TCP luôn chạy trên UDP
+B. Vì giao thức Modbus TCP nguyên bản không có cơ chế xác thực hay mã hóa
+C. Vì Modbus TCP bắt buộc dùng mật khẩu mặc định
+D. Vì Modbus TCP chỉ hoạt động qua Internet

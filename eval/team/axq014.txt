@@ -1,0 +1,6 @@
+Câu hỏi: Máy trạm Windows bị màn hình xanh (BSOD) mỗi lần khởi động, ngay sau khi cài driver mới cho card giao tiếp. Hướng xử lý phù hợp nhất là gì?
+Đáp án:
+A. Khởi động vào Safe Mode và gỡ/rollback driver vừa cài
+B. Thay bo mạch chủ
+C. Tắt tường lửa Windows
+D. Xóa phân vùng hệ thống và cài lại ngay lập tức

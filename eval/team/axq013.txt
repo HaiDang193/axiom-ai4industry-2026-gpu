@@ -1,0 +1,6 @@
+Câu hỏi: Một máy tính công nghiệp tự tắt nguồn khi chạy tác vụ nặng; phần mềm giám sát ghi nhận nhiệt độ CPU lên trên 100°C ngay trước khi tắt. Cần kiểm tra gì trước tiên?
+Đáp án:
+A. Cài lại hệ điều hành
+B. Nâng cấp thêm RAM
+C. Đổi địa chỉ IP của máy
+D. Hệ thống tản nhiệt CPU (quạt, bụi bẩn, keo tản nhiệt)

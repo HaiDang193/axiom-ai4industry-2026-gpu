@@ -1,0 +1,26 @@
+services:
+  axiom:
+    image: "docker.io/dangrangtoo/axiom-ai4industry-2026:v2-gpu@sha256:e7a0466d0cf903e2161ce2fb4eb42f623c6aa0580f44dca79f2fcc08f3963f22"
+    platform: linux/amd64
+    container_name: axiom-ai4i-9006
+    restart: unless-stopped
+    init: true
+    shm_size: "2gb"
+    ports:
+      - "9006:8000"          # cổng BTC cấp 9006 -> cổng 8000 trong container
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              device_ids: ["${GPU_ID:-0}"]   # mặc định dùng GPU 0
+              capabilities: [gpu]
+    networks:
+      default: {}
+      tunnel-net:
+        aliases:
+          - "axiom-ai4i-9006"
+networks:
+  tunnel-net:
+    external: true
+    name: tunnel-net

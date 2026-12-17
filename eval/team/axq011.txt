@@ -1,0 +1,6 @@
+Câu hỏi: Sau khi lắp thêm một thanh RAM, máy tính bật nguồn có quạt quay nhưng không lên hình và phát tiếng bíp lặp lại liên tục. Hướng xử lý đầu tiên hợp lý là gì?
+Đáp án:
+A. Kiểm tra lại thanh RAM vừa lắp (cắm chặt, đúng khe, tương thích)
+B. Cài lại hệ điều hành
+C. Thay ổ cứng
+D. Cập nhật driver card màn hình

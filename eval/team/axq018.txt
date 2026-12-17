@@ -1,0 +1,6 @@
+Câu hỏi: Theo mặc định, Modbus TCP sử dụng cổng TCP nào?
+Đáp án:
+A. 102
+B. 44818
+C. 502
+D. 20000

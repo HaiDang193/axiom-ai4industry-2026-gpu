@@ -1,0 +1,6 @@
+Câu hỏi: Tốc độ truyền cố định của hệ thống AS-i là bao nhiêu?
+Đáp án:
+A. 31,25 kbit/s
+B. 1 Mbit/s
+C. 167 kbit/s
+D. 12 Mbit/s

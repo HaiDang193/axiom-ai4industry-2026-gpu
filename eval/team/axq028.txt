@@ -1,0 +1,6 @@
+Câu hỏi: Nhà cung cấp phát hành bản vá bảo mật cho phần mềm SCADA đang vận hành liên tục 24/7. Cách triển khai phù hợp nhất là gì?
+Đáp án:
+A. Cài ngay trên hệ thống thật trong giờ sản xuất
+B. Không bao giờ vá vì hệ thống công nghiệp phải ổn định
+C. Tắt toàn bộ firewall để cài đặt nhanh hơn
+D. Thử nghiệm trên môi trường test, có phương án khôi phục, rồi cài trong khung bảo trì đã lên lịch

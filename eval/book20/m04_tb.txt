@@ -1,0 +1,6 @@
+Câu hỏi (có nhiều đáp án đúng): Các hệ thống bus trường thông thường chỉ thực hiện những lớp nào của mô hình OSI?
+Đáp án:
+A. Lớp vật lý
+B. Lớp liên kết dữ liệu
+C. Lớp mạng
+D. Lớp ứng dụng

@@ -1,0 +1,6 @@
+Câu hỏi: Khoảng cách Hamming của phương pháp kiểm tra bằng bit chẵn lẻ một chiều (1D parity bit) luôn bằng bao nhiêu?
+Đáp án:
+A. 2
+B. 1
+C. 4
+D. 6

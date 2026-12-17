@@ -1,0 +1,1 @@
+Câu hỏi (đúng hay sai?): Nhận định: Với cùng chiều dài cáp, khi tăng tốc độ truyền bit thì tỷ số giữa thời gian lan truyền tín hiệu và chu kỳ bit sẽ tăng lên.

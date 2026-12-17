@@ -1,0 +1,1 @@
+Câu hỏi (đúng hay sai?): Phương pháp bit chẵn lẻ một chiều có khoảng cách Hamming bằng 2, nghĩa là nó chắc chắn phát hiện được mọi bức điện có 2 bit bị lỗi.

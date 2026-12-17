@@ -1,0 +1,6 @@
+Câu hỏi: Một cảm biến áp suất dùng tín hiệu 4–20 mA. Module analog của PLC đọc được 0 mA trong khi dây chuyền vẫn đang có áp. Nguyên nhân khả dĩ nhất là gì?
+Đáp án:
+A. Đứt dây hoặc hở mạch vòng dòng tín hiệu
+B. Áp suất trong đường ống bằng 0
+C. Áp suất đang ở mức tối đa của dải đo
+D. PLC đang ở chế độ RUN

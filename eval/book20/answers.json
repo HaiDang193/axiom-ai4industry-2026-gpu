@@ -1,0 +1,22 @@
+{
+ "s01_de.txt": "B",
+ "s02_de.txt": "C",
+ "s03_tb.txt": "B",
+ "s04_kho.txt": "A",
+ "s05_kho.txt": "B",
+ "t01_de.txt": "Đúng",
+ "t02_de.txt": "Sai",
+ "t03_tb.txt": "Sai",
+ "t04_tb.txt": "Đúng",
+ "t05_kho.txt": "Sai",
+ "m01_de.txt": "A, B, C",
+ "m02_de.txt": "A, B, C",
+ "m03_de.txt": "A, B, C",
+ "m04_tb.txt": "A, B, D",
+ "m05_tb.txt": "A, B, C",
+ "m06_tb.txt": "A, B, D",
+ "m07_tb.txt": "A, B, D",
+ "m08_kho.txt": "A, B, D",
+ "m09_kho.txt": "A, B, C",
+ "m10_kho.txt": "A, B, D"
+}

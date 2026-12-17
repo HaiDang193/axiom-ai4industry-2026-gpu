@@ -1,0 +1,6 @@
+Câu hỏi: Địa chỉ nào sau đây thuộc dải địa chỉ IPv4 riêng (private) theo RFC 1918?
+Đáp án:
+A. 172.32.1.1
+B. 172.16.5.4
+C. 192.169.1.1
+D. 11.0.0.1

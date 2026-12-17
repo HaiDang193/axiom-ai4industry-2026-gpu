@@ -1,0 +1,21 @@
+﻿question,expected,answer,status,error,correct,sources,think_used,think_tokens,think_forced,server_s,total_s
+s01_de.txt,B,B,OK,,True,7,True,573,False,10.04,10.07
+s02_de.txt,C,C,OK,,True,7,True,517,False,8.86,8.86
+s03_tb.txt,B,B,OK,,True,7,True,796,False,13.76,13.77
+s04_kho.txt,A,A,OK,,True,7,True,1337,False,23.12,23.13
+s05_kho.txt,B,C,OK,,False,7,True,1699,True,30.39,30.39
+t01_de.txt,Đúng,Đúng,OK,,True,7,True,244,False,4.69,4.69
+t02_de.txt,Sai,Sai,OK,,True,7,True,357,False,6.52,6.52
+t03_tb.txt,Sai,Sai,OK,,True,7,True,500,False,8.66,8.67
+t04_tb.txt,Đúng,Đúng,OK,,True,7,True,1003,False,17.06,17.08
+t05_kho.txt,Sai,Sai,OK,,True,7,True,1254,False,21.99,22.01
+m01_de.txt,"A, B, C","A, B, C",OK,,True,7,True,329,False,5.89,5.91
+m02_de.txt,"A, B, C","A, B, C",OK,,True,7,True,441,False,7.71,7.72
+m03_de.txt,"A, B, C","A, B, C",OK,,True,7,True,623,False,10.75,10.76
+m04_tb.txt,"A, B, D","A, B, D",OK,,True,7,True,632,False,11.08,11.08
+m05_tb.txt,"A, B, C","A, B, C",OK,,True,7,True,381,False,6.91,6.91
+m06_tb.txt,"A, B, D","A, B, D",OK,,True,7,True,313,False,5.66,5.68
+m07_tb.txt,"A, B, D","A, B, D",OK,,True,7,True,1045,False,18.04,18.05
+m08_kho.txt,"A, B, D","A, B, D",OK,,True,7,True,1036,False,18.24,18.24
+m09_kho.txt,"A, B, C","A, B, D",OK,,False,7,True,1671,True,30.18,30.18
+m10_kho.txt,"A, B, D","A, D",OK,,False,7,True,1663,True,30.2,30.2

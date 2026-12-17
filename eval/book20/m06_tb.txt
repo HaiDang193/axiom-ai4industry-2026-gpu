@@ -1,0 +1,6 @@
+Câu hỏi (có nhiều đáp án đúng): Những phát biểu nào sau đây đúng với phương pháp CSMA/CD?
+Đáp án:
+A. Mỗi trạm phải nghe đường dẫn, chỉ phát khi đường dẫn rỗi
+B. Khi phát hiện xung đột, các trạm hủy bức điện và chờ một thời gian ngẫu nhiên rồi thử lại
+C. Thời gian phản ứng của mạng hoàn toàn xác định trước
+D. Là phương pháp gắn liền với mạng Ethernet (IEEE 802.3)

@@ -1,0 +1,5 @@
+﻿question,expected,answer,status,error,correct,sources,think_used,think_tokens,think_forced,server_s,total_s
+c1.txt,B,D,OK,,False,7,False,0,False,1.01,1.07
+c2.txt,C,A,OK,,False,7,False,0,False,0.61,0.64
+c3.txt,A,B,OK,,False,7,False,0,False,0.72,0.74
+c4.txt,Đúng,Sai,OK,,False,7,False,0,False,0.79,0.8

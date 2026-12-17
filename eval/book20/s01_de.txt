@@ -1,0 +1,6 @@
+Câu hỏi: Theo giáo trình, trong một đoạn mạng RS-485 không dùng bộ lặp, có thể ghép nối tối đa bao nhiêu trạm?
+Đáp án:
+A. 16 trạm
+B. 32 trạm
+C. 126 trạm
+D. 256 trạm

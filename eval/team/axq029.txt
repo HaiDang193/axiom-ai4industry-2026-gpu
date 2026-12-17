@@ -1,0 +1,11 @@
+Câu hỏi: Log của switch lặp lại liên tục mỗi vài giây:
+```
+%LINK-3-UPDOWN: Interface GigabitEthernet0/1, changed state to down
+%LINK-3-UPDOWN: Interface GigabitEthernet0/1, changed state to up
+```
+Cần kiểm tra gì trước tiên?
+Đáp án:
+A. Cáp, đầu nối hoặc module quang (transceiver) của cổng Gi0/1
+B. Cấu hình DNS của switch
+C. Mật khẩu enable của switch
+D. Bảng định tuyến OSPF

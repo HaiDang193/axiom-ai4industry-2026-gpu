@@ -1,0 +1,6 @@
+Câu hỏi (có nhiều đáp án đúng): Những hệ thống mạng nào sau đây có cấu trúc bus?
+Đáp án:
+A. PROFIBUS
+B. CAN
+C. AS-i
+D. INTERBUS (cấu trúc mạch vòng tích cực)

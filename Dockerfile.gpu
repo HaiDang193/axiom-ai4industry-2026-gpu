@@ -1,0 +1,42 @@
+# AXIOM GPU candidate, layered on the submitted cpu6-16b image (which already holds the KB and model).
+# Only llama-cpp-python (rebuilt with CUDA), src/core/rag.py, src/inference/local_llm.py (flash attention), web.py and index.html change.
+# Targets: Ampere 8.0/8.6 (A100, A6000, A40), Ada 8.9 (L40S, L4, RTX 40xx), Hopper 9.0 (H100).
+# Native code for each, so drivers >= 525 work without PTX JIT.
+
+# 1. Build llama-cpp-python 0.3.18 with CUDA.
+FROM nvidia/cuda:12.6.3-devel-ubuntu24.04 AS wheels
+RUN apt-get update && apt-get install -y --no-install-recommends python3 python3-pip python3-dev build-essential cmake ninja-build git \
+    && rm -rf /var/lib/apt/lists/*
+# Link against the driver stub at build time; the real libcuda.so.1 comes from the host driver at runtime.
+RUN ln -s /usr/local/cuda/lib64/stubs/libcuda.so /usr/local/cuda/lib64/stubs/libcuda.so.1
+ENV LD_LIBRARY_PATH=/usr/local/cuda/lib64/stubs \
+    CMAKE_ARGS="-DGGML_CUDA=on -DGGML_NATIVE=OFF -DCMAKE_CUDA_ARCHITECTURES=80-real;86-real;89-real;90-real" \
+    CMAKE_BUILD_PARALLEL_LEVEL=8
+RUN python3 -m pip wheel --no-cache-dir --no-deps --wheel-dir=/wheels llama_cpp_python==0.3.18
+
+# 2. CUDA runtime libraries needed by the wheel (cudart + cuBLAS).
+FROM nvidia/cuda:12.6.3-runtime-ubuntu24.04 AS cudart
+
+# 3. Final image: submitted image + CUDA wheel + GPU rag.py (thinking pass) + web.py/index.html (two-phase answer).
+FROM docker.io/dinhhuy04/axiom-ai4industry-2026@sha256:cc8a4a378b163903fece38e03c2012be438b75fe71f743c5e3dd4965952341f8
+USER root
+COPY --from=cudart /usr/local/cuda/lib64/libcudart.so.12 /usr/local/cuda/lib64/libcublas.so.12 /usr/local/cuda/lib64/libcublasLt.so.12 /opt/cuda/lib/
+# The wheel ships every library twice (site-packages/lib and llama_cpp/lib), each as three full copies
+# (.so, .so.0, .so.x.y.z). llama_cpp loads only from llama_cpp/lib (RUNPATH $ORIGIN), so drop the
+# duplicate tree and turn the copies into symlinks: saves ~2.4 GB of the ~485 MB CUDA library.
+RUN --mount=type=bind,from=wheels,source=/wheels,target=/wheels \
+    python -m pip install --no-cache-dir --no-deps --force-reinstall /wheels/llama_cpp_python-*.whl \
+ && SP="$(python -c 'import sysconfig; print(sysconfig.get_paths()["purelib"])')" \
+ && rm -rf "$SP/lib" \
+ && cd "$SP/llama_cpp/lib" \
+ && for f in lib*.so.*.*.*; do base="${f%%.so.*}"; major="${f#"$base".so.}"; major="${major%%.*}"; \
+      ln -sf "$f" "$base.so.$major"; ln -sf "$f" "$base.so"; done \
+ && ls -la
+COPY src/core/rag.py /app/src/core/rag.py
+COPY src/inference/local_llm.py /app/src/inference/local_llm.py
+COPY web.py index.html /app/
+ENV LD_LIBRARY_PATH=/opt/cuda/lib \
+    NVIDIA_VISIBLE_DEVICES=all \
+    NVIDIA_DRIVER_CAPABILITIES=compute,utility \
+    AXIOM_GPU_LAYERS=-1
+USER 10001:10001

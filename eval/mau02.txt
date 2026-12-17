@@ -1,0 +1,6 @@
+Câu hỏi (có nhiều đáp án đúng): Những hệ thống nào sau đây thuộc nhóm bus trường hoặc bus cảm biến/chấp hành được sử dụng rộng rãi?
+Đáp án:
+A. PROFIBUS, INTERBUS, CAN
+B. Foundation Fieldbus, DeviceNet, AS-i
+C. Modbus, ControlNet, WorldFIP
+D. ATM, FDDI, IPX/SPX

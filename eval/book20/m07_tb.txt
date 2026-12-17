@@ -1,0 +1,6 @@
+Câu hỏi (có nhiều đáp án đúng): Những phát biểu nào sau đây đúng về mã hóa bit NRZ và RZ?
+Đáp án:
+A. Cả NRZ và RZ thực chất đều là phương pháp điều chế biên độ xung
+B. Với RZ, mức tín hiệu cao chỉ tồn tại trong nửa đầu chu kỳ bit rồi quay về 0
+C. Tín hiệu RZ mang thông tin đồng bộ hóa và có khả năng đồng tải nguồn
+D. NRZ là một trong những phương pháp được dùng phổ biến nhất trong các hệ thống bus trường

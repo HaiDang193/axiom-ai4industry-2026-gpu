@@ -1,0 +1,6 @@
+Câu hỏi: Phòng máy chủ SCADA cần UPS cấp điện liên tục qua bộ nghịch lưu, không có thời gian chuyển mạch khi mất điện lưới. Nên chọn loại UPS nào?
+Đáp án:
+A. Offline (standby)
+B. Line-interactive
+C. Online (double conversion)
+D. Bất kỳ loại nào vì thời gian chuyển mạch đều bằng 0

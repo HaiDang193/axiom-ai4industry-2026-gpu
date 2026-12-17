@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AXIOM · Industrial RAG</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b1620;color:#f2f5f8;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1060px;margin:auto;padding:5vh 5vw}header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding-bottom:22px;border-bottom:1px solid #32414d}b{letter-spacing:.14em;font-size:21px}b:before{content:'▲';color:#51dfbf;margin-right:10px}
+small,footer,label{color:#adc0ce}h1{font-size:clamp(24px,4vw,38px);margin:30px 0 20px}section{display:grid;grid-template-columns:1.25fr 1fr;gap:20px}
+textarea,article{border:1px solid #374b59;border-radius:16px;padding:20px;background:#112330;color:inherit;display:block;width:100%}textarea{margin:9px 0 16px;min-height:265px;resize:vertical;font:inherit}textarea:focus{outline:2px solid #58dbbc}textarea::placeholder{color:#8aa4b6}
+button{border:none;background:#58dfbe;color:#062920;font:bold 17px system-ui;border-radius:12px;padding:16px;width:100%;cursor:pointer}button:disabled{opacity:.6;cursor:wait}article{display:flex;flex-direction:column;min-width:0}output{font-weight:750;font-size:clamp(44px,5.5vw,70px);color:#68eccb;margin:2px 0 10px;overflow-wrap:anywhere}#fast{font-size:clamp(28px,3.4vw,42px);color:#b9cbd8}#check[data-ok=true]{color:#68eccb}p{margin:8px 0 18px}#src{font:13px/1.55 monospace;overflow-wrap:anywhere;max-height:132px;overflow:auto;margin-top:8px}footer{margin:24px 0;font-size:14px}#state[data-error=true],#check[data-warn=true]{color:#ffb792}output[data-warn=true]{color:#ffc46b}#check{margin:0 0 14px;font-weight:600}
+@media(max-width:680px){section{grid-template-columns:1fr}textarea{min-height:175px}main{padding-top:20px}article{min-height:190px}}
+</style>
+<main><header><b>AXIOM</b><small>Industrial RAG · Qwen3-4B</small></header>
+<h1>Trả lời câu hỏi</h1><section>
+<form><label for="q">Dán nguyên văn từ hệ thống BTC</label>
+<textarea id="q" required spellcheck="false" placeholder="Câu hỏi: …&#10;Đáp án:&#10;A. …&#10;B. …&#10;C. …&#10;D. …"></textarea>
+<button>Phân tích câu hỏi</button></form>
+<article aria-live="polite"><small>NHANH (tạm, ~1 s)</small><output id="fast">—</output><small>SUY LUẬN (đáp án cuối)</small><output id="final">—</output><p id="check"></p><p id="state">Chờ câu hỏi</p><small>Nguồn bằng chứng</small><div id="src">—</div></article>
+</section><footer><span>Đáp án nhanh hiện sau ~1 s (tạm); đáp án suy luận là đáp án cuối. Hai đáp án khớp = tin cậy cao.</span><strong id="timer">0,0 s</strong></footer></main>
+<script>
+const el=s=>document.querySelector(s),q=el('#q'),btn=el('button'),fastOut=el('#fast'),a=el('#final'),check=el('#check'),state=el('#state'),src=el('#src'),timer=el('#timer')
+const messages={INVALID_QUESTION:'Kiểm tra tiền tố và các phương án.',BUSY:'Hệ thống đang bận.',TIMEOUT:'Đã hết thời gian.',NO_EVIDENCE:'Không tìm thấy bằng chứng.',INVALID_CHOICE:'Đáp án không hợp lệ.',TOO_LONG:'Câu hỏi quá dài.'}
+const secs=ms=>(ms/1000).toFixed(1).replace('.',',')+' s'
+const guessNote='Đáp án đoán theo kiến thức model (sách không đủ căn cứ)'
+function clear(){fastOut.textContent=a.textContent=src.textContent='—';check.dataset.warn=check.dataset.ok=false;check.textContent='';state.textContent='Chờ câu hỏi';state.dataset.error=false;timer.textContent='0,0 s'}
+q.oninput=clear
+async function ask(think){
+ const ctrl=new AbortController(),stop=setTimeout(()=>ctrl.abort(),60000)
+ try{
+  const res=await fetch('/answer'+(think===undefined?'':'?think='+think),{method:'POST',headers:{'X-Axiom':'1','Content-Type':'text/plain'},body:q.value,signal:ctrl.signal})
+  const row=await res.json()
+  if(!res.ok||row.status!=='OK'||!row.answer||!(row.sources.length||(row.thinking&&row.thinking.guess)))throw Error(row.error)
+  return row
+ }catch(err){throw Error(ctrl.signal.aborted?'TIMEOUT':err.message)}
+ finally{clearTimeout(stop)}
+}
+el('form').onsubmit=async e=>{
+ e.preventDefault();if(btn.disabled)return
+ clear();btn.disabled=q.readOnly=true;state.textContent='Đang tìm đáp án nhanh…'
+ const start=performance.now(),elapsed=()=>performance.now()-start,tick=()=>timer.textContent=secs(elapsed()),watch=setInterval(tick,100)
+ let fast=null
+ try{
+  fast=await ask(0)
+  fastOut.textContent=fast.answer;src.textContent=fast.sources.join(' · ')||'—'
+  if(fast.thinking&&fast.thinking.guess){check.dataset.warn=true;check.textContent=guessNote}
+  state.textContent='Nhanh sau '+secs(elapsed())+' · đang suy luận…'
+ }catch(err){
+  if(['INVALID_QUESTION','TOO_LONG','NO_EVIDENCE','BUSY'].includes(err.message)){
+   state.dataset.error=true;state.textContent=messages[err.message];clearInterval(watch);tick();btn.disabled=q.readOnly=false;q.focus();q.select();return
+  }
+  state.textContent='Chưa có đáp án nhanh, đang suy luận…'
+ }
+ try{
+  const slow=await ask(fast?undefined:1),t=slow.thinking||{}
+  a.textContent=slow.answer;src.textContent=slow.sources.join(' · ')||'—'
+  if(t.guess){check.dataset.warn=true;check.textContent=guessNote}
+  else if(t.fallback){check.textContent='Suy luận không đủ căn cứ, đáp án cuối = đáp án nhanh'}
+  else if(fast&&fast.answer===slow.answer){check.dataset.ok=true;check.textContent='✓ KHỚP: hai đáp án giống nhau, tin cậy cao'}
+  else if(fast){check.dataset.warn=true;check.textContent='⚠ KHÁC: suy luận đổi '+fast.answer+' → '+slow.answer+' (dùng đáp án suy luận)'}
+  state.textContent='Xong sau '+secs(elapsed())
+ }catch(err){
+  if(fast){a.textContent=fast.answer;check.dataset.warn=true;check.textContent='Suy luận không xong ('+(messages[err.message]||'lỗi')+'), đáp án cuối = đáp án nhanh';state.textContent='Xong sau '+secs(elapsed())}
+  else{state.dataset.error=true;state.textContent=messages[err.message]||'Không có kết quả hợp lệ.'}
+ }
+ finally{clearInterval(watch);tick();btn.disabled=q.readOnly=false;q.focus();q.select()}
+}
+</script></html>

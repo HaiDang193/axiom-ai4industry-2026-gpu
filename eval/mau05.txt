@@ -1,0 +1,6 @@
+Câu hỏi: Trong mô hình tham chiếu OSI, chức năng hay dịch vụ của một hệ thống truyền thông được chia thành bao nhiêu lớp?
+Đáp án:
+A. 7 lớp
+B. 4 lớp
+C. 5 lớp
+D. 3 lớp

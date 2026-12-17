@@ -1,0 +1,6 @@
+Câu hỏi: Trên Windows, lệnh nào hiển thị bảng ánh xạ địa chỉ IP sang địa chỉ MAC (ARP cache)?
+Đáp án:
+A. arp -a
+B. netstat -r
+C. ipconfig /displaydns
+D. nslookup

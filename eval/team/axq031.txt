@@ -1,0 +1,10 @@
+Câu hỏi: Nhiều máy mới cắm vào mạng xưởng không nhận được IP. Syslog của router chạy dịch vụ DHCP ghi:
+```
+DHCPD: no free leases on subnet 192.168.20.0/24
+```
+Nguyên nhân là gì?
+Đáp án:
+A. Cáp uplink của router bị đứt
+B. Dải địa chỉ (pool) DHCP của subnet đã được cấp hết
+C. DNS server không phản hồi
+D. Các máy mới bị nhiễm virus

@@ -1,0 +1,1 @@
+Câu hỏi (đúng hay sai?): RS-485 cho phép khoảng cách tối đa giữa trạm đầu và trạm cuối trong một đoạn mạng là 1200 m, không phụ thuộc vào số trạm tham gia.

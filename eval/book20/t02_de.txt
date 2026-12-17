@@ -1,0 +1,1 @@
+Câu hỏi (đúng hay sai?): Phương pháp CSMA/CD rất thích hợp cho các mạng cấp thấp đòi hỏi trao đổi dữ liệu định kỳ, thời gian thực vì thời gian phản ứng của nó là tiền định.

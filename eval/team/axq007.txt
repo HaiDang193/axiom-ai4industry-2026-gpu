@@ -1,0 +1,6 @@
+Câu hỏi: Một camera IP được nối với switch bằng cáp đồng Cat5e dài khoảng 140 m. Kết nối chập chờn, nhiều lỗi CRC, các thiết bị khác cùng switch hoạt động bình thường. Nguyên nhân khả dĩ nhất là gì?
+Đáp án:
+A. Camera bị trùng địa chỉ MAC
+B. Switch chưa bật VLAN
+C. Chiều dài cáp vượt giới hạn 100 m của chuẩn Ethernet cáp đồng
+D. DNS server không phân giải được tên camera

@@ -1,0 +1,6 @@
+Câu hỏi: Một khung UART gồm 1 bit start, 8 bit dữ liệu, không có bit chẵn lẻ và 1 bit stop. Ở tốc độ 19200 bit/s, số byte dữ liệu tối đa truyền được mỗi giây xấp xỉ bao nhiêu?
+Đáp án:
+A. 2400 byte/s
+B. 1920 byte/s
+C. 1745 byte/s
+D. 960 byte/s

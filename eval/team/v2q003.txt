@@ -1,0 +1,1 @@
+Câu hỏi (đúng hay sai?): Nhận định: Trong mạng CAN (Controller Area Network), cơ chế phân xử bus (arbitration) dùng mã định danh (ID) có giá trị số càng nhỏ thì mức ưu tiên càng cao.

@@ -1,0 +1,6 @@
+Câu hỏi: Trong mô hình phân cấp chức năng của một công ty sản xuất công nghiệp, thứ tự các cấp mạng đi từ dưới lên trên là gì?
+Đáp án:
+A. Bus trường → Bus hệ thống → Mạng xí nghiệp → Mạng công ty
+B. Mạng công ty → Mạng xí nghiệp → Bus hệ thống → Bus trường
+C. Bus hệ thống → Bus trường → Mạng công ty → Mạng xí nghiệp
+D. Mạng xí nghiệp → Bus trường → Mạng công ty → Bus hệ thống

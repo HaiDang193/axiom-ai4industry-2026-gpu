@@ -1,0 +1,6 @@
+Câu hỏi (có nhiều đáp án đúng): Xét điều kiện ràng buộc của CSMA/CD: thời gian gửi một bức điện phải lớn hơn hai lần thời gian lan truyền tín hiệu trên dây dẫn. Những phát biểu nào sau đây đúng?
+Đáp án:
+A. Với Fast Ethernet 100 Mbit/s dài 100 m, một bức điện không thể ngắn hơn khoảng 100 bit
+B. Giữ nguyên tốc độ, tăng gấp đôi chiều dài dây dẫn thì chiều dài bức điện tối thiểu cũng tăng gấp đôi
+C. Giữ nguyên chiều dài, tăng tốc độ truyền lên 10 lần thì chiều dài bức điện tối thiểu giảm 10 lần
+D. Cáp 10BASE5 có tốc độ tối đa 10 Mbit/s, truyền dải cơ sở, đoạn mạng dài tối đa 500 m

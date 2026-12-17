@@ -1,0 +1,6 @@
+Câu hỏi: Firewall cần mở cổng TCP mặc định nào để người dùng truy cập được giao diện web HTTPS của một thiết bị?
+Đáp án:
+A. 80
+B. 21
+C. 22
+D. 443

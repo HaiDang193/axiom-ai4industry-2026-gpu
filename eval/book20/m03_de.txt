@@ -1,0 +1,6 @@
+Câu hỏi (có nhiều đáp án đúng): Những đặc điểm nào sau đây đúng với mã Manchester?
+Đáp án:
+A. Thông tin được thể hiện qua sườn xung ở giữa chu kỳ bit
+B. Xung tín hiệu có thể dùng để đồng bộ hóa giữa bên gửi và bên nhận
+C. Dòng một chiều bị triệt tiêu nên thích hợp cho ứng dụng đồng tải nguồn
+D. Tần số tín hiệu thấp nên nhiễu xạ của tín hiệu rất nhỏ

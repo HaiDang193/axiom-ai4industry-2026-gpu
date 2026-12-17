@@ -1,0 +1,6 @@
+Câu hỏi: Theo mô hình kiến trúc Purdue cho hệ thống điều khiển công nghiệp, các bộ điều khiển PLC thực hiện điều khiển cơ bản thường thuộc mức (level) nào?
+Đáp án:
+A. Level 4
+B. Level 3
+C. Level 0
+D. Level 1

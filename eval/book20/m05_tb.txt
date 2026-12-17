@@ -1,0 +1,6 @@
+Câu hỏi (có nhiều đáp án đúng): Với PROFIBUS dùng kỹ thuật truyền dẫn RS-485, những phát biểu nào sau đây đúng?
+Đáp án:
+A. Số trạm tối đa trong mỗi đoạn mạng là 32
+B. Có thể dùng tối đa 9 bộ lặp, tức 10 đoạn mạng
+C. Tổng số trạm tối đa trong một mạng là 126
+D. Chiều dài tối đa của một đoạn mạng luôn là 1200 m với mọi tốc độ truyền

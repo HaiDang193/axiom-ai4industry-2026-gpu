@@ -1,0 +1,6 @@
+Câu hỏi: Loại cáp điện nào được sử dụng phổ biến nhất trong các hệ thống bus trường hiện nay nhờ giá thành hợp lý và dễ lắp đặt?
+Đáp án:
+A. Đôi dây xoắn (Twisted pair)
+B. Cáp đồng trục băng rộng đường kính lớn
+C. Cáp quang sợi thủy tinh đơn chế độ (SMF)
+D. Thanh cái đồng trần không bọc cách điện

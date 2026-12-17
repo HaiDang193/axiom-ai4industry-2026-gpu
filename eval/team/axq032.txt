@@ -1,0 +1,10 @@
+Câu hỏi: Từ PC 192.168.1.20 (gateway 192.168.1.1), lệnh ping 192.168.5.10 trả về:
+```
+Reply from 192.168.1.1: Destination host unreachable.
+```
+Kết luận nào hợp lý nhất?
+Đáp án:
+A. PC 192.168.1.20 chưa cắm cáp mạng
+B. Máy 192.168.5.10 đã trả lời nhưng chặn ICMP
+C. DNS phân giải sai tên máy đích
+D. Gateway 192.168.1.1 nhận gói nhưng không chuyển được tới máy đích (thiếu route hoặc không tìm thấy host)

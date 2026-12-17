@@ -1,0 +1,6 @@
+Câu hỏi: Từ một máy trạm, lệnh `ping 8.8.8.8` thành công nhưng `ping google.com` báo "could not find host". Cần kiểm tra thành phần nào trước tiên?
+Đáp án:
+A. Cáp mạng và đèn link trên card mạng
+B. Default gateway của máy trạm
+C. Cấu hình DNS server của máy trạm
+D. Bảng định tuyến trên router biên

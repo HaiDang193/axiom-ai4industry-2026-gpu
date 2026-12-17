@@ -1,0 +1,6 @@
+Câu hỏi: Một mạng dùng CSMA/CD có tốc độ truyền 10 Mbit/s, dây dẫn dài 1000 m, tín hiệu lan truyền với vận tốc k·c với k = 0,67 và c = 3·10^8 m/s. Để phát hiện được xung đột, một bức điện phải dài tối thiểu xấp xỉ bao nhiêu bit?
+Đáp án:
+A. 50 bit
+B. 100 bit
+C. 200 bit
+D. 1000 bit

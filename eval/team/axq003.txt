@@ -1,0 +1,6 @@
+Câu hỏi: Một mạng con được cấp dải 192.168.10.0/26. Có tối đa bao nhiêu địa chỉ host khả dụng trong mạng con này?
+Đáp án:
+A. 62
+B. 64
+C. 30
+D. 126

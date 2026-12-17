@@ -1,0 +1,6 @@
+Câu hỏi: Trên màn hình HMI, các giá trị đo đứng yên và có biểu tượng chất lượng "bad/stale", trong khi PLC vẫn ở chế độ RUN và máy móc chạy bình thường. Cần kiểm tra gì trước tiên?
+Đáp án:
+A. Hiệu chuẩn lại toàn bộ cảm biến
+B. Nạp lại chương trình PLC
+C. Kết nối truyền thông giữa HMI/SCADA và PLC
+D. Thay CPU của PLC

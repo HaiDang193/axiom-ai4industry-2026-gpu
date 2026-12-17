@@ -1,0 +1,6 @@
+Câu hỏi (có nhiều đáp án đúng): Những chuẩn hoặc giao thức nào sau đây thường được sử dụng ở cấp bus trường (fieldbus) trong mạng truyền thông công nghiệp?
+Đáp án:
+A. PROFIBUS DP
+B. Modbus RTU
+C. SMTP
+D. CANopen

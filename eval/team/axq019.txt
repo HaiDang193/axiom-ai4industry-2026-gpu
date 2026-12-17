@@ -1,0 +1,6 @@
+Câu hỏi: Trong Modbus, mã hàm (function code) 03 dùng để làm gì?
+Đáp án:
+A. Đọc coils
+B. Đọc holding registers
+C. Ghi một coil
+D. Ghi nhiều registers

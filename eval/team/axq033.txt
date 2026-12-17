@@ -1,0 +1,6 @@
+Câu hỏi: Tài liệu thiết bị ghi một thông số nằm ở holding register 40001 (đánh số kiểu Modicon). Trong khung Modbus (FC03), địa chỉ register cần gửi là bao nhiêu?
+Đáp án:
+A. 1
+B. 0
+C. 40000
+D. 40001

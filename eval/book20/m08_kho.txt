@@ -1,0 +1,6 @@
+Câu hỏi (có nhiều đáp án đúng): Khi Token Passing được kết hợp với phương pháp chủ/tớ (Multi-Master, tiêu biểu là PROFIBUS), những phát biểu nào sau đây đúng?
+Đáp án:
+A. Trạm có quyền giữ token là trạm chủ, còn gọi là trạm tích cực
+B. Trạm tớ chỉ được truy nhập bus khi có yêu cầu của trạm chủ
+C. Các trạm tớ lần lượt chuyển token cho nhau để được quyền phát
+D. Trạm tớ xử lý giao thức đơn giản hơn trạm chủ nên giá thành thường thấp hơn

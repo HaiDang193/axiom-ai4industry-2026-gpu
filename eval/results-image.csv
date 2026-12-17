@@ -1,0 +1,11 @@
+﻿question,expected,answer,status,error,correct,sources,think_used,think_tokens,think_forced,server_s,total_s
+mau01.txt,A,A,OK,,True,7,True,574,False,10.52,10.56
+mau02.txt,"A, B, C","A, B, C",OK,,True,7,True,638,False,10.89,10.89
+mau03.txt,A,A,OK,,True,7,True,294,False,5.42,5.44
+mau04.txt,A,A,OK,,True,7,True,829,False,14.41,14.41
+mau05.txt,A,A,OK,,True,7,True,189,False,3.6,3.61
+mau06.txt,"A, B, C","A, B, C",OK,,True,7,True,785,False,13.45,13.46
+mau07.txt,A,A,OK,,True,7,True,284,False,5.25,5.27
+mau08.txt,A,A,OK,,True,7,True,449,False,7.75,7.77
+mau09.txt,Đúng,Đúng,OK,,True,7,True,249,False,4.63,4.66
+mau10.txt,Sai,Sai,OK,,True,7,True,330,False,5.85,5.85

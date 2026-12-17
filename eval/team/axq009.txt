@@ -1,0 +1,6 @@
+Câu hỏi: Interface của switch hiển thị nhiều late collisions và tốc độ truyền rất thấp. Kiểm tra cho thấy một đầu cấu hình cứng full-duplex, đầu kia ở half-duplex. Cách khắc phục phù hợp là gì?
+Đáp án:
+A. Thay switch mới
+B. Cấu hình cùng chế độ duplex (hoặc cùng auto-negotiation) ở cả hai đầu
+C. Tăng MTU lên 9000
+D. Đổi địa chỉ IP của thiết bị đầu xa

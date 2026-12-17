@@ -1,0 +1,6 @@
+Câu hỏi: PLC báo lỗi watchdog và chuyển sang STOP ngay sau khi nạp chương trình mới có thêm một vòng lặp FOR lớn. Nguyên nhân khả dĩ nhất là gì?
+Đáp án:
+A. Thời gian chu kỳ quét vượt giới hạn watchdog do vòng lặp quá dài
+B. Nguồn 24 VDC cấp cho cảm biến bị thấp
+C. Cáp Ethernet tới HMI bị lỏng
+D. Pin backup bộ nhớ đã hết

@@ -1,0 +1,6 @@
+Câu hỏi (có nhiều đáp án đúng): Khi đấu nối đoạn bus RS-485 dài có hiện tượng phản xạ tín hiệu gây lỗi khung truyền, hai biện pháp kỹ thuật nào sau đây giúp khắc phục trực tiếp?
+Đáp án:
+A. Lắp điện trở đầu cuối (termination resistor ~120 Ohm) ở hai đầu bus
+B. Đấu nối theo cấu trúc hình sao nhiều nhánh dài không bộ lặp
+C. Giảm chiều dài nhánh rẽ (stub) và giữ topo đường thẳng (daisy-chain)
+D. Bỏ hoàn toàn dây tham chiếu/chống nhiễu

@@ -1,0 +1,6 @@
+Câu hỏi: Một khung truyền UART có 1 bit start, 8 bit dữ liệu, 1 bit chẵn lẻ và 1 bit stop (tổng 11 bit/byte). Ở tốc độ 9600 bps, tốc độ truyền tối đa theo byte/giây xấp xỉ bao nhiêu?
+Đáp án:
+A. 1200 byte/s
+B. 960 byte/s
+C. 872 byte/s
+D. 480 byte/s

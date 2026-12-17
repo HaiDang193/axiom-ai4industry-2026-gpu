@@ -1,0 +1,6 @@
+Câu hỏi: Kỹ thuật viên nối thêm một sợi cáp dự phòng giữa hai switch đã có kết nối với nhau. Ngay sau đó, toàn mạng chậm hẳn, đèn các cổng nhấp nháy liên tục và CPU switch lên 100%. Nguyên nhân khả dĩ nhất là gì?
+Đáp án:
+A. Cáp dự phòng là cáp chéo
+B. Hai switch khác hãng sản xuất
+C. DHCP server bị quá tải
+D. Spanning Tree Protocol bị tắt nên xảy ra vòng lặp (broadcast storm)

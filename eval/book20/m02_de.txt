@@ -1,0 +1,6 @@
+Câu hỏi (có nhiều đáp án đúng): Những phương pháp truy nhập bus nào sau đây thuộc nhóm truy nhập tiền định?
+Đáp án:
+A. Master/Slave
+B. TDMA
+C. Token Passing
+D. CSMA/CD

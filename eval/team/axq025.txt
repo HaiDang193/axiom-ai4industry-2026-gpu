@@ -1,0 +1,6 @@
+Câu hỏi: Bộ tiêu chuẩn quốc tế nào tập trung vào an ninh mạng cho hệ thống tự động hóa và điều khiển công nghiệp (IACS)?
+Đáp án:
+A. IEC 62443
+B. ISO 9001
+C. IEEE 802.11
+D. IEC 61131-3

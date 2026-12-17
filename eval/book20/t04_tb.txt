@@ -1,0 +1,1 @@
+Câu hỏi (đúng hay sai?): Với phương pháp nhồi bit n = 5 (cứ 5 bit 1 liền nhau thì chèn thêm một bit 0), dãy bit nguồn 0111111 sẽ được gửi đi thành 01111101.

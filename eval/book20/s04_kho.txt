@@ -1,0 +1,6 @@
+Câu hỏi: Hiệu suất truyền dữ liệu được tính theo E = m·(1 − p)^n / n. Với bức điện n = 11 bit, trong đó m = 8 bit dữ liệu, tỉ lệ bit lỗi p = 10^-3, hiệu suất E xấp xỉ bằng bao nhiêu?
+Đáp án:
+A. 0,72
+B. 0,73
+C. 0,65
+D. 0,80

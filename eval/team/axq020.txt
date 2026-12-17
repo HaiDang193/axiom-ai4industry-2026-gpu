@@ -1,0 +1,6 @@
+Câu hỏi: Mạng Modbus RTU qua RS-485 dài khoảng 800 m với nhiều slave bị lỗi giao tiếp chập chờn, đặc biệt ở các slave cuối tuyến. Hai đầu tuyến chưa lắp thêm linh kiện gì. Nguyên nhân khả dĩ nhất là gì?
+Đáp án:
+A. Tốc độ baud quá thấp
+B. Dùng quá ít slave trên tuyến
+C. Master chưa bật DHCP
+D. Thiếu điện trở đầu cuối (khoảng 120 Ω) ở hai đầu tuyến

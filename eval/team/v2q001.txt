@@ -1,0 +1,6 @@
+Câu hỏi: Trong chuẩn truyền thông RS-485 dùng cho mạng công nghiệp (như Modbus RTU), tín hiệu được truyền theo kiểu nào để chống nhiễu tốt hơn?
+Đáp án:
+A. Truyền đơn cực (single-ended) so với đất
+B. Truyền vi sai (differential) trên cặp dây xoắn
+C. Truyền quang học một chiều
+D. Truyền sóng vô tuyến băng tần 2.4 GHz

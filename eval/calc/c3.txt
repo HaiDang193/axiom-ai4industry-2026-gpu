@@ -1,0 +1,6 @@
+Câu hỏi: Với tốc độ truyền 1,5 Mbit/s, thời gian của một bit (chu kỳ bit) xấp xỉ bằng bao nhiêu?
+Đáp án:
+A. 0,67 μs
+B. 1,5 μs
+C. 6,7 μs
+D. 0,15 μs

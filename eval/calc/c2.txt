@@ -1,0 +1,6 @@
+Câu hỏi: Tín hiệu lan truyền trên cáp với vận tốc 2·10^8 m/s. Thời gian lan truyền tín hiệu trên đoạn cáp dài 1000 m là bao nhiêu?
+Đáp án:
+A. 0,5 μs
+B. 2 μs
+C. 5 μs
+D. 50 μs

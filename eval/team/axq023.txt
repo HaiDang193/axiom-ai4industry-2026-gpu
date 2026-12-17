@@ -1,0 +1,6 @@
+Câu hỏi: Nút dừng khẩn cấp (E-stop) nối vào input PLC nên dùng loại tiếp điểm nào để đảm bảo an toàn khi đứt dây?
+Đáp án:
+A. Thường mở (NO)
+B. Thường đóng (NC)
+C. Tiếp điểm có giữ kiểu toggle, loại nào cũng được
+D. Tiếp điểm thường mở có thêm điện trở kéo lên

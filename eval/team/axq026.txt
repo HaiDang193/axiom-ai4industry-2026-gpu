@@ -1,0 +1,6 @@
+Câu hỏi: Khi rà soát, nhóm vận hành phát hiện một PLC vẫn dùng mật khẩu mặc định và truy cập được trực tiếp từ mạng văn phòng (IT). Biện pháp phù hợp nhất là gì?
+Đáp án:
+A. Tắt PLC khi không có người giám sát
+B. Chỉ cần đổi tên thiết bị PLC
+C. Đổi mật khẩu mặc định và phân đoạn mạng IT/OT bằng firewall/DMZ
+D. Công khai địa chỉ IP PLC để dễ giám sát từ xa

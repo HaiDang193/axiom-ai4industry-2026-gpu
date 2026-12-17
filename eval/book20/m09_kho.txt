@@ -1,0 +1,6 @@
+Câu hỏi (có nhiều đáp án đúng): Gọi k là số bit lỗi tối đa chắc chắn phát hiện được trong một bức điện. Những phát biểu nào sau đây đúng?
+Đáp án:
+A. Khoảng cách Hamming HD = k + 1
+B. Phương pháp bit chẵn lẻ hai chiều có HD = 4
+C. Bit chẵn lẻ hai chiều chắc chắn phát hiện được mọi bức điện có 3 bit lỗi
+D. Các hệ thống bus trường thông dụng thường có HD = 2
