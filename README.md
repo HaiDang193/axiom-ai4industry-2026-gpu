@@ -1,111 +1,139 @@
-# AXIOM · AI4Industry 2026
+<div align="center">
 
-Hệ thống hỏi đáp trắc nghiệm về **mạng truyền thông công nghiệp** của đội AXIOM. Mỗi câu hỏi được trả lời bằng cách tìm đoạn liên quan trong kho tri thức (giáo trình) rồi để mô hình ngôn ngữ chạy cục bộ chọn đáp án dựa trên bằng chứng đó. Toàn bộ chạy offline trong một container, không gọi API bên ngoài.
+# TEAM AXIOM
 
-**Image nộp BTC (bản GPU):**
+### AI4INDUSTRY CHALLENGE 2026
 
+**Hệ thống hỏi đáp mạng truyền thông công nghiệp bằng RAG ngoại tuyến · bản GPU**
+
+Qwen3-4B · BM25 · NVIDIA CUDA · Docker Compose
+
+[Triển khai nhanh](#trien-khai) · [Kiến trúc](#kien-truc) · [Kết quả](#ket-qua) · [compose.yaml](compose.yaml) · [Docker Hub](https://hub.docker.com/r/dangrangtoo/axiom-ai4industry-2026/tags)
+
+</div>
+
+> [!IMPORTANT]
+> **Bản nộp BTC:** `dangrangtoo/axiom-ai4industry-2026:v2-gpu`, digest `sha256:e7a0466d…3f22`.
+> Mã nguồn trong repo khớp từng byte với 27 tệp ứng dụng trong image. Chỉ chạy một bản mỗi lần trên cổng 9006.
+
+## 01 — Bản nộp
+
+| | GPU — bản nộp | CPU — dự phòng |
+|---|---|---|
+| Image | `dangrangtoo/axiom-ai4industry-2026:v2-gpu` | `dinhhuy04/axiom-ai4industry-2026` (cpu6-16b) |
+| Digest | `sha256:e7a0466d0cf903e2161ce2fb4eb42f623c6aa0580f44dca79f2fcc08f3963f22` | `sha256:cc8a4a378b163903fece38e03c2012be438b75fe71f743c5e3dd4965952341f8` |
+| Cấu hình | [compose.yaml](compose.yaml) | compose CPU đã nộp trước đó |
+| Câu mẫu BTC | **10/10** · 8,2 s/câu | 9/10 · ~25 s/câu |
+
+- **Model:** Qwen3-4B Q4_K_M (4B tham số, Apache-2.0), kiểm tra SHA-256 khi nạp. Model và kho tri thức giữ nguyên từ bản CPU.
+- **Suy luận:** llama-cpp-python 0.3.18 biên dịch với CUDA 12.6, toàn bộ layer chạy trên GPU. Chạy hoàn toàn cục bộ, tiến trình trả lời bị chặn mọi kết nối mạng.
+- **Hai lượt trả lời:** lượt nhanh chọn đáp án chỉ từ bằng chứng; lượt suy luận Qwen3 (tối đa 30 s) kiểm tra lại. Cả hai nằm trong hạn 60 s mỗi câu, dưới giới hạn 90 s của BTC.
+- **Không bỏ trống:** suy luận từ chối thì dùng đáp án nhanh; cả hai từ chối thì mô hình vẫn chọn phương án hợp lý nhất, vì bỏ trống cũng mất lượt như trả lời sai.
+
+<a id="trien-khai"></a>
+
+## 02 — Triển khai nhanh cho BTC
+
+**Chỉ pull, không build lại, không tải thêm model hay kho tri thức.** Yêu cầu: Linux amd64, Docker Engine và Compose v2, NVIDIA driver cùng Container Toolkit tương thích CUDA 12.6, GPU Ampere, Ada (L40S) hoặc Hopper. BTC cấp mạng ngoài `tunnel-net` và `GPU_ID` (mặc định 0); cổng 9006 phải trống.
+
+```bash
+git clone https://github.com/HaiDang193/axiom-ai4industry-2026-gpu.git
+cd axiom-ai4industry-2026-gpu
+docker network inspect tunnel-net
+docker compose config -q
+docker compose pull
+docker compose up -d --no-build
+docker compose ps
+curl -fsS http://127.0.0.1:9006/health
 ```
-docker.io/dangrangtoo/axiom-ai4industry-2026:v2-gpu@sha256:e7a0466d0cf903e2161ce2fb4eb42f623c6aa0580f44dca79f2fcc08f3963f22
+
+| Thông số triển khai | Giá trị |
+|---|---|
+| Service | `axiom` |
+| Container / alias | `axiom-ai4i-9006` |
+| Port host : container | `9006:8000` |
+| Mạng ngoài | `tunnel-net` |
+| Thiết bị | NVIDIA, `GPU_ID` do BTC cấp |
+| Giao diện | `/` |
+| Health check | `/health` (sẵn sàng sau khoảng 1 phút) |
+| Hỏi đáp | `POST /answer`, header `X-Axiom: 1`, thân là câu hỏi định dạng BTC |
+
+<details>
+<summary><b>Ví dụ gọi API</b></summary>
+
+```bash
+curl -s -X POST http://127.0.0.1:9006/answer \
+  -H 'X-Axiom: 1' -H 'Content-Type: text/plain; charset=utf-8' \
+  --data-binary @eval/mau01.txt
 ```
 
-Mã nguồn trong repo này khớp từng byte với 27 tệp ứng dụng trong image trên.
+Hỗ trợ ba dạng câu hỏi: `Câu hỏi:` (một đáp án), `Câu hỏi (có nhiều đáp án đúng):` và `Câu hỏi (đúng hay sai?):`. Mỗi phương án A–D nằm trên một dòng riêng sau dòng `Đáp án:`.
 
-## Chạy
+Kết quả là JSON gồm `answer`, `sources` (đoạn giáo trình đã dùng), `elapsed_ms` và `thinking`. Mỗi lần xử lý một câu; gửi chồng nhận `409 BUSY`.
 
-```
-docker compose -f compose.yaml up -d
-```
+</details>
 
-- Cổng `9006` trên máy chủ → `8000` trong container
-- Chọn GPU bằng biến `GPU_ID` (mặc định `0`), ví dụ `GPU_ID=1 docker compose up -d`
-- Cần mạng ngoài `tunnel-net` có sẵn trên máy chủ BTC
-- Cần NVIDIA driver và NVIDIA Container Toolkit; đã dựng mã cho Ampere, Ada (L40S) và Hopper
+<a id="kien-truc"></a>
 
-Sau khoảng 1 phút khởi động: giao diện web tại `http://<máy>:9006/`, kiểm tra sẵn sàng tại `/health`.
+## 03 — Kiến trúc hệ thống
 
-## Gọi API
-
-```
-POST /answer
-Header: X-Axiom: 1
-Body (text/plain, UTF-8): một câu hỏi đúng định dạng BTC
-```
-
-Ví dụ thân yêu cầu:
-
-```
-Câu hỏi: Trong mô hình phân cấp chức năng của một công ty sản xuất công nghiệp, thứ tự các cấp mạng đi từ dưới lên trên là gì?
-Đáp án:
-A. Bus trường → Bus hệ thống → Mạng xí nghiệp → Mạng công ty
-B. Mạng công ty → Mạng xí nghiệp → Bus hệ thống → Bus trường
-C. Bus hệ thống → Bus trường → Mạng công ty → Mạng xí nghiệp
-D. ...
+```mermaid
+flowchart TD
+    A["Câu hỏi từ giao diện / API"] --> B["Đọc định dạng BTC"]
+    B --> C["BM25 retrieval<br/>đề bài + đề bài kèm phương án"]
+    K[("KB giáo trình đã OCR")] --> C
+    C --> D["7 đoạn bằng chứng tốt nhất"]
+    D --> E["Lượt nhanh<br/>Qwen3-4B trên GPU"]
+    D --> T["Lượt suy luận Qwen3<br/>tối đa 30 s"]
+    T -->|"có đáp án"| G["Kết quả + bằng chứng"]
+    T -->|"từ chối"| E
+    E -->|"có đáp án"| G
+    E -->|"từ chối"| F["Bắt buộc chọn<br/>phương án hợp lý nhất"]
+    F --> G
 ```
 
-Hỗ trợ ba dạng: `Câu hỏi:` (một đáp án), `Câu hỏi (có nhiều đáp án đúng):` và `Câu hỏi (đúng hay sai?):`. Kết quả trả về JSON gồm `answer`, `sources` (đoạn giáo trình đã dùng), `elapsed_ms` và `thinking` (thông tin lượt suy luận). Mỗi lần xử lý một câu; gửi chồng sẽ nhận `409 BUSY`.
+| Thành phần | Vị trí |
+|---|---|
+| Web UI / HTTP | [index.html](index.html), [web.py](web.py) |
+| Đọc câu hỏi BTC | [btc.py](btc.py) |
+| Điều phối RAG / deadline / dự phòng | [src/core/](src/core/) |
+| Retrieval BM25 / context | [src/retrieval/](src/retrieval/) |
+| LLM / kiểm tra đáp án | [src/inference/](src/inference/) |
+| Xử lý KB | [src/data/](src/data/) |
+| Bộ câu hỏi kiểm thử | [eval/](eval/) |
+| Thông tin model | [model.json](model.json) |
+| Dựng image | [Dockerfile.gpu](Dockerfile.gpu), [Dockerfile](Dockerfile) |
 
-## Cách hệ thống trả lời
+KB và tệp GGUF nằm trong image, không đưa lên GitHub. `Dockerfile.gpu` lấy image CPU đã nộp làm nền và chỉ thay 4 tệp (`src/core/rag.py`, `src/inference/local_llm.py`, `web.py`, `index.html`); dùng để tái dựng, không cần build trên máy BTC.
 
-1. **Đọc câu hỏi** (`btc.py`): tách đề và các phương án A–D theo định dạng BTC.
-2. **Tìm bằng chứng** (`src/retrieval/`): BM25 trên kho tri thức đã chia đoạn, truy vấn bằng đề bài và đề bài kèm phương án; lấy 7 đoạn tốt nhất.
-3. **Trả lời nhanh** (`src/inference/grounded_mcq.py`): Qwen3-4B (GGUF Q4_K_M, llama.cpp) chọn đáp án chỉ từ bằng chứng; được phép trả `INSUFFICIENT_EVIDENCE` khi bằng chứng không đủ.
-4. **Suy luận** (`src/core/rag.py`): mỗi câu có thêm một lượt suy luận của Qwen3, tối đa 30 giây.
-5. **Dự phòng**: suy luận từ chối thì dùng đáp án nhanh; cả hai cùng từ chối thì vẫn bắt buộc chọn phương án hợp lý nhất, vì bỏ trống cũng mất lượt như trả lời sai.
+<a id="ket-qua"></a>
 
-Mỗi câu có hạn 60 giây trong máy chủ, dưới giới hạn 90 giây của BTC. Tiến trình trả lời bị chặn mọi kết nối mạng.
+## 04 — Kết quả kiểm thử
 
-**Mô hình:** [Qwen/Qwen3-4B-GGUF](https://huggingface.co/Qwen/Qwen3-4B-GGUF), tệp `Qwen3-4B-Q4_K_M.gguf`, 4 tỷ tham số, giấy phép Apache-2.0. Mã băm và phiên bản ghi trong `model.json`; mô hình được kiểm tra mã băm khi nạp.
-
-## Kết quả kiểm thử
-
-Chạy trên RTX 4060 laptop:
+Đo trên RTX 4060 laptop (8 GB); L40S của BTC mạnh hơn nên dự kiến nhanh hơn.
 
 | Bộ câu hỏi | Thư mục | Đúng | Trung bình / câu |
 |---|---|---|---|
-| Câu mẫu BTC | `eval/` | 10/10 | 8,2 s |
-| Câu của đội | `eval/team/` | 37/40 | 11,2 s |
-| Câu từ giáo trình | `eval/book20/` | 17/20 | 14,5 s |
-| Câu tính toán | `eval/calc/` | 4/4 | 9,5 s |
+| Câu mẫu BTC | [eval/](eval/) | **10/10** | 8,2 s |
+| Câu của đội | [eval/team/](eval/team/) | **37/40** | 11,2 s |
+| Câu từ giáo trình | [eval/book20/](eval/book20/) | **17/20** | 14,5 s |
+| Câu tính toán | [eval/calc/](eval/calc/) | **4/4** | 9,5 s |
+| **Tổng** | | **68/74 (≈92%)** | |
 
-Bản CPU trước đó đạt 9/10 câu mẫu, khoảng 25 giây mỗi câu. Đáp án của các bộ ngoài câu mẫu BTC do đội tự soạn.
+| So sánh trên 40 câu của đội | Đúng | Bỏ trống |
+|---|---|---|
+| Chỉ lượt suy luận | 31/40 | 7 |
+| Suy luận + dự phòng (bản nộp) | **37/40** | **0** |
 
-Chạy lại một bộ trên máy chủ đang chạy:
+Đáp án các bộ ngoài câu mẫu BTC do đội tự soạn. Chạy lại một bộ trên máy chủ đang chạy:
 
-```
+```bash
 cd eval
 python run_set.py <nhan> http://localhost:9006
 ```
 
-Kết quả ghi vào `results-<nhan>.csv` cạnh script.
-
-## Cấu trúc repo
-
-| Đường dẫn | Nội dung |
-|---|---|
-| `compose.yaml` | Tệp compose nộp BTC |
-| `Dockerfile.gpu` | Dựng image GPU trên nền image CPU |
-| `Dockerfile` | Dựng image CPU gốc (cần model và kho tri thức) |
-| `web.py`, `index.html` | Máy chủ HTTP và giao diện web |
-| `btc.py` | Đọc câu hỏi theo định dạng BTC |
-| `src/core/` | Ghép các bước, giới hạn thời gian, chạy theo lô |
-| `src/retrieval/` | BM25, tạo truy vấn, đóng gói bằng chứng |
-| `src/inference/` | Gọi Qwen3 qua llama.cpp, kiểm tra định dạng đáp án |
-| `src/data/kb_candidate/` | Chia đoạn và đóng gói kho tri thức |
-| `eval/` | Bộ câu hỏi kiểm thử và kết quả |
-| `model.json` | Thông tin và mã băm mô hình |
-
-Repo không chứa trọng số mô hình và kho tri thức; chúng nằm sẵn trong image.
-
-## Dựng lại image (không bắt buộc)
-
-```
-docker build -f Dockerfile.gpu -t axiom:v2-gpu .
-docker run -d --gpus all -p 9006:8000 axiom:v2-gpu
-```
-
-`Dockerfile.gpu` lấy image CPU đã nộp (`dinhhuy04/axiom-ai4industry-2026@sha256:cc8a4a37…`, có sẵn mô hình và kho tri thức) làm nền, biên dịch lại llama-cpp-python 0.3.18 với CUDA 12.6 và thay 4 tệp: `src/core/rag.py`, `src/inference/local_llm.py`, `web.py`, `index.html`. Lần đầu mất khoảng 20–40 phút.
-
-Biến môi trường có thể chỉnh:
+<details>
+<summary><b>Biến môi trường có thể chỉnh</b></summary>
 
 | Biến | Mặc định | Ý nghĩa |
 |---|---|---|
@@ -115,6 +143,17 @@ Biến môi trường có thể chỉnh:
 | `AXIOM_TOP_K` | `7` | Số đoạn bằng chứng đưa vào mô hình |
 | `AXIOM_FLASH_ATTN` | `0` | Bật flash attention (`1`) |
 
-## Đội AXIOM
+</details>
 
-AI4Industry 2026.
+## 05 — Nhóm thực hiện
+
+**Team AXIOM:** Huy (trưởng nhóm), Bình, Đăng, Hùng, Tùng.  
+**Giảng viên hướng dẫn:** Thầy Kiên.
+
+---
+
+<div align="center">
+
+[compose.yaml](compose.yaml) · [Docker Hub](https://hub.docker.com/r/dangrangtoo/axiom-ai4industry-2026/tags) · [Repo nhóm](https://github.com/dinhhuy410/axiom-ai4industry-2026)
+
+</div>
